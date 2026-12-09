@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Collabs Inbox: prototype</title>
+<meta name="claude:search" content="Clickable mobile prototype of Collabs Inbox, a free tool that scans a creator’s messages for paid booking enquiries. Walk through a home dashboard, Money Scan, a unified Smart Inbox with categories, repeat customers and suggested replies, AutoBook reply settings, a booking-website application, privacy and data controls, a potential clients view, and a mock of main-platform bookings, earnings and talent discovery. All messages are fictional demo data. Similar to a creator DM triage app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#6b6b66;--sur:#f3f3f0;--line:#e3e3de;--lime:#C5FF40;--warn:#9a5b00;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111111;--ink:#fff;--mute:#9a9a94;--sur:#1c1c1c;--line:#2c2c2c;--warn:#f5b04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111111;--ink:#fff;--mute:#9a9a94;--sur:#1c1c1c;--line:#2c2c2c;--warn:#f5b04c;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{max-width:440px;margin:0 auto;padding:14px 18px 110px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.mark{background:#111;color:#fff;border-radius:999px;padding:6px 14px 7px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.mark i{color:var(--lime);font-style:normal}
+.demo{font-size:12px;color:var(--mute)}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0 0 8px;font-weight:700}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+p{margin:0 0 14px;color:var(--mute)}
+button,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--lime);color:#111;border:0;border-radius:999px;padding:13px 20px;font-weight:600;width:100%;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;cursor:default}
+.ghost{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:600}
+.row small{color:var(--mute);display:block}
+.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:6px;border-radius:6px;background:var(--sur);overflow:hidden;margin:18px 0 8px}
+.bar span{display:block;height:100%;width:0;background:var(--lime);transition:width 2.4s cubic-bezier(.3,.7,.2,1)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 8px;padding:0 18px 6px}
+.chips button{white-space:nowrap}
+.item{border-bottom:1px solid var(--line);padding:14px 0}
+.item>button{all:unset;display:block;width:100%;cursor:pointer}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.top span{font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}
+.msg{margin:4px 0 8px;color:var(--ink);opacity:.85}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center}
+.pill{background:var(--sur);border-radius:999px;padding:2px 10px;color:var(--ink);font-size:12px;font-weight:500}
+.pill.new{background:var(--lime);color:#111}
+.pill.warn{color:var(--warn)}
+.next{margin-top:8px;font-size:13px;font-weight:600}
+.detail{margin-top:12px;background:var(--sur);border-radius:14px;padding:12px}
+.detail label{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;resize:vertical}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts select{border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 10px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.seg{display:flex;background:var(--sur);border-radius:999px;padding:3px;margin:0 0 18px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px;cursor:pointer;font-weight:500}
+.seg .on{background:var(--ink);color:var(--bg)}
+.tog{width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:transform .2s}
+.tog[aria-pressed="true"]{background:var(--lime)}
+.tog[aria-pressed="true"]::after{transform:translateX(22px);background:#111}
+.bubble{background:var(--sur);border-radius:16px 16px 16px 4px;padding:10px 12px;margin:6px 0;font-size:14px}
+.bubble.me{background:var(--lime);color:#111;border-radius:16px 16px 4px 16px;margin-left:28px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+.tabs div{max-width:440px;margin:0 auto;display:flex;gap:6px}
+select.ghost{background:var(--bg)}
+.tabs button{flex:1;font-size:13px;border:0;background:none;padding:9px 2px;border-radius:12px;cursor:pointer;font-weight:500;color:var(--mute)}
+.tabs button[aria-current="page"]{color:var(--ink);background:var(--sur);font-weight:600}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%}
+.toast.show{opacity:1}
+.cta{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px;margin-top:22px}
+.cta p{color:inherit;opacity:.75;margin-bottom:12px}
+.cta .btn{width:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><span class="mark">collabs<i>.</i> inbox</span><span class="demo">Prototype · fictional messages</span></header>
+  <main id="v"></main>
+</div>
+<nav class="tabs" aria-label="Main"><div id="t"></div></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const CATS=["New commercial opportunity","Awaiting creator response","Awaiting customer response","Negotiation in progress","Paid promotion","Brand partnership","Music feature","Event appearance","Gifting opportunity","Completed or closed","Expired or no longer relevant","Spam or suspicious enquiry","Not commercial"];
+const D=[
+{id:1,who:"Northline Studio",p:"Instagram",d:2,m:"Hey, how much would you charge to promote our trainer drop? A story or two?",c:"Paid promotion",b:null,s:"Awaiting creator response",n:"Reply with your rates",link:1},
+{id:2,who:"Marlow Events",p:"Gmail",d:5,m:"We’re opening a restaurant next Friday. Are you available for an appearance?",c:"Event appearance",b:null,s:"Awaiting creator response",n:"Check your calendar and reply",link:1},
+{id:3,who:"Oakhouse Coffee",p:"Outlook",d:9,m:"We have £2,000 available for a spring campaign. Who should we speak to?",c:"Brand partnership",b:2000,s:"Awaiting creator response",n:"Reply this week. Budget stated by sender",link:1},
+{id:4,who:"lofi.lenny",p:"Instagram",d:3,m:"Can you jump on my new track? Need a 16-bar verse.",c:"Music feature",b:null,s:"Awaiting creator response",n:"Ask for the track and the fee",link:0},
+{id:5,who:"Threadly",p:"Instagram",d:12,m:"Can we send you some free clothes? Would love you to wear the new range.",c:"Gifting opportunity",b:null,s:"New",n:"Gifting only. Ask if there’s a paid option",link:0},
+{id:6,who:"Brightside Studio",p:"Gmail",d:21,m:"Thanks for the rate. Could you do £500 for one Reel? We can confirm today.",c:"Negotiation in progress",b:500,s:"Unfinished negotiation",n:"They replied and you haven’t. Respond or close",link:1},
+{id:7,who:"Vela Drinks",p:"Instagram",d:190,m:"Interested in a shout-out for our spring launch?",c:"Expired or no longer relevant",b:null,s:"Older enquiry",n:"Old. Send a follow-up only if you want to",link:1,old:1},
+{id:8,who:"prize.claim.team",p:"Instagram",d:1,m:"You’ve won! Send your password to claim your prize.",c:"Spam or suspicious enquiry",b:null,s:"Suspicious",n:"Ignore. Looks like a scam",link:0,spam:1},
+{id:9,who:"Kiln & Co",p:"Gmail",d:4,m:"Sent you our rates for a launch Reel last week. Let us know if it works.",c:"Awaiting customer response",b:null,s:"Awaiting customer response",n:"Waiting on them. Nudge if quiet for 7 days",link:0,t:"Warm lead"},
+{id:10,who:"Hartley Bakes",p:"Instagram",d:40,m:"Loved the last promo. Any chance of another round in the new year?",c:"Paid promotion",b:null,s:"Awaiting creator response",n:"Past customer. Reply and rebook",link:1,t:"Repeat customer"}
+];
+const S={mode:"app",bk:{},tab:"home",ap:0,name:"",ret:"90 days",peek:false,conn:{Instagram:0,Gmail:0,Outlook:0},phase:"start",plat:"All",open:null,site:false,auto:false,paused:false,
+reply:"Thanks for reaching out! You can view my services, prices and availability on my official booking website: kairocollabs.com.",f:{}};
+const money=n=>"£"+n.toLocaleString("en-GB");
+const age=d=>d>=30?Math.round(d/30)+" months ago":d+(d===1?" day ago":" days ago");
+const isComm=i=>!["Spam or suspicious enquiry","Expired or no longer relevant","Not commercial","Completed or closed"].includes(i.c);
+function suggest(i){
+ if(i.spam)return "";
+ if(i.old)return "Hi, just catching up on some previous enquiries. Are you still interested in arranging a promotion?";
+ if(i.c==="Gifting opportunity")return "Thanks for thinking of me! Is there a paid option as well as the gifted items? Happy to look at what you have in mind.";
+ if(i.c==="Music feature")return "Thanks for reaching out! Send me the track and tell me about the release. I’ll let you know my feature fee and timing.";
+ let t="Thanks for reaching out! I’d be happy to talk about this.";
+ t+=S.site&&i.link?" You can see my services, prices and availability on my official booking website: kairocollabs.com.":" Could you send a short brief and your preferred dates?";
+ return t;
+}
+function toast(x){const e=document.getElementById("toast");e.textContent=x;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200)}
+function nav(t){S.tab=t;render()}
+function tabs(){
+ const T=S.mode==="plat"?[["book","Bookings"],["earn","Earnings"],["talent","Find talent"]]:[["home","Home"],["scan","Scan"],["inbox","Inbox"],["clients","Clients"],["auto","AutoBook"],["priv","Privacy"]];
+ document.getElementById("t").innerHTML=T.map(([k,l])=>`<button onclick="nav('${k}')" ${S.tab===k?'aria-current="page"':""}>${l}</button>`).join("");
+}
+function scan(){
+ const any=Object.values(S.conn).some(Boolean);
+ if(S.phase==="start")return `<h1>Stop scrolling past money.</h1><p>Find commercial opportunities hiding in your DMs and emails.</p>
+ ${Object.keys(S.conn).map(k=>`<div class="row"><div><b>${k}</b><small>${S.conn[k]?"Connected. Read-only. Disconnect any time.":"Not connected"}</small></div><button class="ghost ${S.conn[k]?"on":""}" onclick="S.conn['${k}']=${S.conn[k]?0:1};render()">${S.conn[k]?"Connected":"Connect"}</button></div>`).join("")}
+ <p class="note">We only ask for the permissions we need. Private chats stay out of your dashboard unless you choose to look.</p>
+ <button class="btn" ${any?"":"disabled"} onclick="go()">Run Money Scan</button>`;
+ if(S.phase==="run")return `<h1>Scanning…</h1><p id="st">Reading accessible messages</p><div class="bar"><span id="pb"></span></div>`;
+ const c=D.filter(isComm),un=c.filter(i=>i.s==="Awaiting creator response"||i.s==="New"||i.s==="Unfinished negotiation"),nego=c.filter(i=>i.s==="Unfinished negotiation"),bud=c.filter(i=>i.b),old=D.filter(i=>i.old);
+ return `<h1>${un.length} enquiries are waiting on you.</h1><p>Scanned 2,184 messages from the last 12 months.</p>
+ <div class="row"><b>Commercial enquiries</b><span>${c.length}</span></div>
+ <div class="row"><b>Unanswered</b><span>${un.length}</span></div>
+ <div class="row"><b>Unfinished negotiations</b><span>${nego.length}</span></div>
+ <div class="row"><div><b>Budgets stated by senders</b><small>Not earnings. Only what people wrote.</small></div><span>${bud.map(i=>money(i.b)).join(", ")||"None"}</span></div>
+ <div class="row"><div><b>Older than 90 days</b><small>Kept apart from recent enquiries</small></div><span>${old.length}</span></div>
+ <button class="btn" style="margin-top:18px" onclick="nav('inbox')">Open my inbox</button>
+ ${S.site?"":`<div class="cta"><b>Found the opportunities? Let us handle the bookings.</b><p>A booking website with no upfront costs and no monthly fees.</p><button class="btn" onclick="nav('auto')">See how it works</button></div>`}
+ <p class="note" style="margin-top:14px"><button class="ghost" onclick="S.phase='start';render()">Run again</button></p>`;
+}
+function go(){S.phase="run";render();const s=["Reading accessible messages","Removing duplicates and obvious spam","Understanding who is asking for what","Building your report"];
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById("pb").style.width="100%"}));
+ s.forEach((x,i)=>setTimeout(()=>{const e=document.getElementById("st");if(e)e.textContent=x},i*600));
+ setTimeout(()=>{S.phase="done";if(S.tab==="scan")render()},2500)}
+function inbox(){
+ const P=["All","Instagram","Gmail","Outlook"];
+ const list=D.filter(i=>S.plat==="All"||i.p===S.plat).sort((a,b)=>(a.old?1:0)-(b.old?1:0)||a.d-b.d);
+ const f=i=>S.f[i.id]||i.c;
+ return `<h1>Who’s trying to pay you</h1><p>${D.filter(isComm).length} commercial conversations across ${Object.keys(S.conn).length} platforms. 14 fan and personal chats are hidden.</p>
+ <div class="chips">${P.map(x=>`<button class="ghost ${S.plat===x?"on":""}" onclick="S.plat='${x}';render()">${x}</button>`).join("")}</div>
+ ${list.map(i=>{const c=f(i),o=S.open===i.id;return `<div class="item"><button aria-expanded="${o}" onclick="S.open=${o?"null":i.id};render()">
+ <div class="top"><div>${i.who}</div><span>${i.p} · ${age(i.d)}</span></div>
+ <div class="msg">${i.m}</div>
+ <div class="meta"><span class="pill ${i.s==="Awaiting creator response"||i.s==="New"?"new":""}">${c}</span><span>${i.b?money(i.b)+" stated":"Budget unknown"}</span>${i.t?`<span class="pill">${i.t}</span>`:""}${i.old||i.spam||i.s==="Unfinished negotiation"?`<span class="pill warn">${i.s}</span>`:""}</div>
+ <div class="next">${i.n}</div></button>
+ ${o?`<div class="detail">${i.spam?`<p style="margin:0;color:var(--ink)">No reply suggested. Never share passwords or codes.</p>`:`<label for="r${i.id}">Suggested reply. Edit before you send.</label><textarea id="r${i.id}">${suggest(i)}</textarea>`}
+ <div class="acts">${i.spam?"":`<button class="ghost on" onclick="cp(${i.id})">Copy reply</button>`}
+ <select aria-label="Change category" onchange="S.f[${i.id}]=this.value;toast('Category updated');render()">${CATS.map(x=>`<option ${x===c?"selected":""}>${x}</option>`).join("")}</select></div>
+ <p class="note">${i.old?"The messaging window has closed, so this can’t send automatically. You send it yourself.":S.site?"":"No booking website yet, so no booking link is added."}</p></div>`:""}</div>`}).join("")}`;
+}
+function cp(id){const e=document.getElementById("r"+id);try{navigator.clipboard.writeText(e.value).then(()=>toast("Copied. Paste it into the chat."),()=>toast("Select the text to copy it."))}catch(x){toast("Select the text to copy it.")}}
+function auto(){
+ if(S.ap===1)return apply();if(S.ap===2)return done2();
+ const seg=`<div class="seg" role="group" aria-label="Demo account type"><button class="${S.site?"":"on"}" onclick="S.site=false;S.auto=false;render()">Free account</button><button class="${S.site?"on":""}" onclick="S.site=true;render()">Collabs site live</button></div>`;
+ if(!S.site)return `<h1>Suggested replies</h1><p>You’re on the free tool. Every commercial enquiry comes with a reply to edit and send yourself.</p>${seg}
+ <div class="row"><div><b>AutoBook</b><small>Needs a live Collabs booking website. We won’t send anyone to a site that doesn’t exist.</small></div><button class="tog" disabled aria-label="AutoBook unavailable"></button></div>
+ <div class="cta"><b>Want enquiries to turn into bookings?</b><p>Apply with this account. Your settings and inbox carry over.</p><button class="btn" onclick="S.ap=1;render()">Apply for my website</button></div>`;
+ const live=S.auto&&!S.paused;
+ return `<h1>AutoBook</h1><p>Replies with your booking link to clear commercial enquiries. Nothing sends unless you switch it on.</p>${seg}
+ <div class="row"><div><b>Automatic replies</b><small>${!S.auto?"Off":S.paused?"Paused":"On for Instagram, Gmail and Outlook where allowed"}</small></div><button class="tog" aria-pressed="${S.auto}" aria-label="Automatic replies" onclick="S.auto=!S.auto;S.paused=false;render()"></button></div>
+ ${S.auto?`<div class="row"><div><b>Pause</b><small>Stop replies without losing your settings</small></div><button class="ghost ${S.paused?"on":""}" onclick="S.paused=!S.paused;render()">${S.paused?"Resume":"Pause"}</button></div>`:""}
+ <div style="margin-top:16px"><label for="ar" class="demo">Your reply</label><textarea id="ar" oninput="S.reply=this.value">${S.reply}</textarea></div>
+ <h2 style="margin-top:20px">Preview</h2>
+ <div class="bubble">Hey, how much would you charge to promote my clothing brand?</div>
+ <div class="bubble me" style="opacity:${live?1:.45}">${S.reply}</div>
+ <div class="bubble">Love your latest video bro</div><p class="note">No reply. Fan messages, personal chats and unclear enquiries are never answered automatically. Unsure ones go to you for review.</p>
+ <p class="note">The reply is fixed text. It never agrees prices, confirms bookings or answers questions. Your link is kairocollabs.com, or itscollabs.com/kairo until your domain is live.</p>`;
+}
+function apply(){return `<h1>Apply for your booking website</h1><p>Uses your existing Collabs account and settings. No upfront costs. No monthly fees.</p>
+<label class="demo" for="an">Name on your website</label><textarea id="an" style="min-height:44px" oninput="S.name=this.value">${S.name}</textarea>
+<label class="demo" for="as" style="display:block;margin-top:10px">What you offer</label><textarea id="as" style="min-height:60px" placeholder="Brand promotions, shout-outs, events"></textarea>
+<button class="btn" style="margin-top:14px" onclick="S.ap=2;render()">Send application</button><p class="note"><button class="ghost" onclick="S.ap=0;render()">Cancel</button></p>`}
+function done2(){const n=(S.name||"you").toLowerCase().replace(/[^a-z0-9]/g,"")||"you";return `<h1>Application sent</h1><p>We’ll build your site and set up your domain. Until it’s live, itscollabs.com/${n} will work. Your inbox and settings stay as they are.</p><button class="btn" onclick="S.ap=0;S.site=true;render()">Preview AutoBook with a live site</button>`}
+function home(){
+ const c=D.filter(isComm),un=c.filter(i=>["Awaiting creator response","New","Unfinished negotiation"].includes(i.s)),bud=c.filter(i=>i.b);
+ return `<h1>Good morning</h1><p>Here’s what needs you today.</p>
+ <div class="row"><div><b>Who’s trying to pay me</b><small>${c.length} commercial conversations</small></div><button class="ghost" onclick="nav('inbox')">Open</button></div>
+ <div class="row"><div><b>Needs a response</b><small>${D.filter(i=>i.s==="Unfinished negotiation").length} unfinished negotiation</small></div><span>${un.length}</span></div>
+ <div class="row"><div><b>Budgets stated by senders</b><small>Not earnings</small></div><span>${bud.map(i=>money(i.b)).join(", ")}</span></div>
+ <div class="row"><div><b>Missed</b><small>Older than 90 days</small></div><span>${D.filter(i=>i.old).length}</span></div>
+ <h2 style="margin-top:22px">Recent</h2>
+ ${c.filter(i=>!i.old).sort((a,b)=>a.d-b.d).slice(0,3).map(i=>`<div class="row"><div><b>${i.who}</b><small>${i.p} · ${age(i.d)} · ${i.n}</small></div></div>`).join("")}
+ <h2 style="margin-top:22px">Connections</h2>
+ ${Object.keys(S.conn).map(k=>`<div class="row"><b>${k}</b><span class="pill ${S.conn[k]?"new":""}">${S.conn[k]?"Connected":"Not connected"}</span></div>`).join("")}
+ <h2 style="margin-top:22px">Money Scan history</h2>
+ <div class="row"><div><b>${S.phase==="done"?"Today":"No scans yet"}</b><small>${S.phase==="done"?"2,184 messages · "+c.length+" enquiries found":"Run your first scan"}</small></div><button class="ghost" onclick="nav('scan')">${S.phase==="done"?"View":"Scan"}</button></div>`;
+}
+function priv(){
+ return `<h1>Privacy and access</h1><p>You decide what we can read. Revoke any time.</p>
+ ${Object.keys(S.conn).map(k=>`<div class="row"><div><b>${k}</b><small>${S.conn[k]?"Read-only, plus past messages where the platform allows. Never sends without you.":"Not connected"}</small></div>${S.conn[k]?`<button class="ghost" onclick="S.conn['${k}']=0;toast('${k} disconnected. Access revoked.');render()">Disconnect</button>`:""}</div>`).join("")}
+ <h2 style="margin-top:22px">Your data</h2>
+ <div class="row"><div><b>Keep messages for</b><small>We store only what the inbox needs</small></div><select class="ghost" aria-label="Retention" onchange="S.ret=this.value;toast('Retention updated')">${["30 days","90 days","12 months"].map(x=>`<option ${x===S.ret?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div class="row"><div><b>Show private chats</b><small>Off. Fan and personal chats stay hidden</small></div><button class="tog" aria-pressed="${S.peek}" aria-label="Show private chats" onclick="S.peek=!S.peek;render()"></button></div>
+ ${S.peek?`<p class="note">You chose to look. Only you can see these.</p>`:""}
+ <div class="row"><div><b>Delete all my inbox data</b><small>Removes messages and access tokens</small></div><button class="ghost" onclick="toast('Prototype: data deleted')">Delete</button></div>
+ <h2 style="margin-top:22px">Free usage</h2>
+ <div class="row"><div><b>Scans this month</b><small>Limits keep the tool free</small></div><span>1 of 3</span></div>
+ <div class="row"><b>Messages analysed</b><span>2,184 of 5,000</span></div>
+ <p class="note">We never use your messages for marketing or to train models.</p>`;
+}
+function modeSeg(){return `<div class="seg" role="group" aria-label="Prototype area"><button class="${S.mode==="app"?"on":""}" onclick="S.mode='app';S.tab='home';render()">Collabs Inbox</button><button class="${S.mode==="plat"?"on":""}" onclick="S.mode='plat';S.tab='book';render()">Main platform (mock)</button></div>`}
+function clients(){
+ const g=D.filter(i=>!i.spam).map(i=>({...i,k:i.t||(i.old?"Lapsed lead":"New prospect")})).sort((a,b)=>a.d-b.d);
+ return `<h1>Potential clients</h1><p>People and businesses from your own messages. Private to you.</p>
+ ${g.map(i=>`<div class="row"><div><b>${i.who}</b><small>${i.p} · last contact ${age(i.d)}<br>${i.b?money(i.b)+" stated":"Budget unknown"} · ${i.n}</small></div><span class="pill ${i.k==="Repeat customer"?"new":""}">${i.k}</span></div>`).join("")}
+ <h2 style="margin-top:22px">Businesses looking for talent</h2>
+ <p>From Collabs discovery. Only businesses that chose to register. Kept separate from your messages.</p>
+ <div class="row"><div><b>Riverside Gym</b><small>Fitness creators · London</small></div><button class="ghost" onclick="toast('Prototype: you choose whether to be shown')">View</button></div>
+ <div class="row"><div><b>Juniper Hotel</b><small>Lifestyle creators · Bristol</small></div><button class="ghost" onclick="toast('Prototype: you choose whether to be shown')">View</button></div>
+ <p class="note">We don’t scrape the web or contact strangers for you.</p>`;
+}
+const PB=[{id:"a",who:"Northline Studio",svc:"Brand promotion",pr:450,src:"Found in your inbox"},{id:"b",who:"Marlow Events",svc:"Event appearance",pr:720,src:"Booked via your site"}];
+function plat(h){return `<h1>${h}</h1><p class="note" style="margin-top:0">Mock of the main Collabs platform, built by the other developer. Fictional figures.</p>`}
+function book(){return plat("Bookings")+PB.map(b=>{const s=S.bk[b.id];return `<div class="item"><div class="top"><div>${b.who}</div><span>${money(b.pr)}</span></div><div class="msg">${b.svc}</div><div class="meta"><span class="pill ${s?"":"new"}">${s==="y"?"Accepted":s==="n"?"Declined":"New request"}</span><span>Your earnings ${money(b.pr*8/10)} after our 20%</span><span>${b.src}</span></div>${s?"":`<div class="acts"><button class="ghost" onclick="S.bk.${b.id}='n';render()">Decline</button><button class="ghost on" onclick="S.bk.${b.id}='y';render()">Accept</button></div>`}</div>`}).join("")}
+function earn(){const t=PB.filter(b=>S.bk[b.id]==="y").reduce((a,b)=>a+b.pr*8/10,0);return plat("Earnings")+`<div class="row"><div><b>Payment received</b><small>Brand promotion · Northline Studio</small></div><span>£450.00</span></div><div class="row"><b>You 80%</b><span>£360.00</span></div><div class="row"><div><b>Collabs 20%</b><small>Only on completed bookings</small></div><span>£90.00</span></div><div class="row"><div><b>Payout scheduled</b><small>Paid by customer · Booking completed</small></div><span>Friday</span></div><div class="row"><b>Accepted in this demo</b><span>${money(t)}</span></div>`}
+function talent(){return plat("Find talent")+`<p>For businesses. Compare clear prices and book on each creator’s own site. Opens at launch.</p>`+[["Hattie Rowe","Comedian","Event hosting",300],["Theo Banks","DJ","Club set",650],["Daniel Cho","Podcaster","Sponsored episode",250]].map(x=>`<div class="row"><div><b>${x[0]}</b><small>${x[1]} · ${x[2]} · from ${money(x[3])}</small></div><button class="ghost" onclick="toast('Prototype: opens the creator’s booking site')">View</button></div>`).join("")}
+function render(){tabs();document.getElementById("v").innerHTML=modeSeg()+({home,scan,inbox,clients,auto,priv,book,earn,talent})[S.tab]();
+ if(S.phase==="run"&&S.tab==="scan"&&!document.getElementById("pb").style.width){requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=document.getElementById("pb");if(b)b.style.width="100%"}))}
+}
+render();
+</script>
+</body>
+</html>
